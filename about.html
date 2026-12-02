@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Dock Talk</title>
+<meta name="description" content="Dock Talk shows what South Fork restaurants are running tonight: specials, happy hours and weekly deals, posted by the restaurants themselves.">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171512;--paper:#FFFDF8;--bg:#F3EEE3;--line:#1f1d1a;--soft:rgba(31,29,26,.14);--muted:rgba(23,21,18,.6);--red:#D93A2B;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Source Sans 3',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:17px}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 22px;padding-top:max(14px,env(safe-area-inset-top));z-index:5}
+.wm{font-family:'Fraunces',serif;font-weight:600;font-size:21px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.wm em{font-style:normal;color:var(--red)}
+.nav a.back{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:100px;padding:6px 14px}
+main{max-width:620px;margin:0 auto;padding:44px 22px 70px}
+.kick{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(34px,8vw,48px);line-height:1.05;letter-spacing:-1px;margin-bottom:22px}
+h1 i{font-weight:400;color:var(--red)}
+.lede{font-size:19px;margin-bottom:38px}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:23px;letter-spacing:-.3px;margin:40px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+p{margin-bottom:14px}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.towns span{border:1.5px solid var(--ink);border-radius:100px;padding:5px 13px;font-size:14px;font-weight:600;background:var(--paper)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box b{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin-bottom:6px}
+.box p{font-size:15.5px;margin:0;color:var(--muted)}
+.sign{font-family:'Fraunces',serif;font-style:italic;font-size:20px;margin-top:6px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;border-radius:100px;padding:12px 22px;border:1.5px solid var(--ink);color:var(--ink);background:var(--paper)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+footer{border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted);padding:22px}
+footer a{color:var(--muted)}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="wm" href="/">DOCK <em>TALK</em></a><a class="back" href="/">What's on tonight →</a></nav>
+<main>
+  <div class="kick">About</div>
+  <h1>Your friend who always knows <i>where the deals are.</i></h1>
+  <p class="lede">Dock Talk shows every special, happy hour and weekly deal running at South Fork restaurants right now. The restaurants post them themselves, so nobody's guessing, and nobody has to call and ask "is wing night still a thing?"</p>
+
+  <h2>Why this exists</h2>
+  <p>Out here, a good deal is basically a scavenger hunt. One's written in chalk by the door. One was on an Instagram story that vanished Tuesday. One only exists if you make eye contact with the right bartender.</p>
+  <p>I got tired of driving to three places to find out what was going on at one. So I built the thing I wanted: one screen, everything tonight, no detective work.</p>
+  <p>It's built for the people who are here in February, not just the ones here for the Fourth of July. (Summer people, you're welcome too. Bring friends. Tip well.)</p>
+  <p class="sign">Matthew, founder &amp; chief deal hunter</p>
+
+  <h2>Where we are</h2>
+  <p>Riverhead to Montauk. If it's on the South Fork and it serves food, we want it on here.</p>
+  <div class="towns"><span>Riverhead</span><span>Westhampton</span><span>Hampton Bays</span><span>Southampton</span><span>Sag Harbor</span><span>East Hampton</span><span>Amagansett</span><span>Montauk</span></div>
+
+  <h2>How it works</h2>
+  <div class="two">
+    <div class="box"><b>If you're hungry</b><p>Open it, see what's on, go eat. Deals ending soonest show first, so you don't show up five minutes late to half-price oysters. And it costs you nothing.</p></div>
+    <div class="box"><b>If you run the kitchen</b><p>Post a deal in about 30 seconds, faster than reheating the staff meal. Set weekly deals once and they show up on their own. Free to post.</p></div>
+  </div>
+
+  <h2>Say hi</h2>
+  <p>Want your restaurant on here? Spotted a typo? Have strong opinions on the best lobster roll? Email <a href="mailto:southforkdocktalk@gmail.com">southforkdocktalk@gmail.com</a> or slide into <a href="https://instagram.com/docktalk.chat">@docktalk.chat</a> on Instagram. We read everything. Even the lobster roll stuff. Especially that.</p>
+
+  <div class="cta"><a class="btn red" href="/">Show me tonight's deals</a><a class="btn" href="mailto:southforkdocktalk@gmail.com?subject=Put%20my%20restaurant%20on%20Dock%20Talk">Put my restaurant on</a></div>
+</main>
+<footer>Made on the South Fork by Dock Talk LLC · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
+</body>
+</html>
