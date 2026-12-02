@@ -5119,6 +5119,10 @@ const isPasswordRecoveryLink = /type=recovery/.test(location.hash);
 if(isPasswordRecoveryLink){
   goScreen('screenGate'); showStep('stepSetNewPassword');
 }
+// Link from the About page ("Put my restaurant on"): open straight to restaurant sign-up.
+try{ if(!isPasswordRecoveryLink && new URLSearchParams(location.search).get('join')==='restaurant'){
+  history.replaceState(null,'','/'); goScreen('screenGate'); showStep('stepSignup');
+} }catch(e){}
 // Re-checks every minute for specials whose "valid until" time has passed, so a
 // tile disappears from the feed (and from the restaurant's own list) on its own
 // without needing a page refresh.
