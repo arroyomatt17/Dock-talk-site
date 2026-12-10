@@ -1567,6 +1567,7 @@ html[data-theme] .f-seg button{white-space:nowrap;font-size:14px;padding-left:4p
       </div>
       <button class="btn-ghost btn-sm btn" style="width:auto;" onclick="signOut()" data-i18n="signOut"></button>
     </div>
+    <div class="card" id="adminPushCard" style="display:none;"></div>
     <div class="an-seg"><button id="anTabLive" class="on" onclick="adminTab('live')">All deals</button><button id="anTabPost" onclick="adminTab('post')">Post for a restaurant</button><button id="anTabAn" onclick="adminTab('an')">Analytics</button><button id="anTabGw" onclick="adminTab('gw')">Giveaway</button></div>
     <div id="adminGwPane" style="display:none;"><div class="card"><div id="gwAdminBody"></div></div></div>
     <div id="adminLivePane"><div id="adminLiveBody"></div></div>
@@ -3176,6 +3177,7 @@ async function submitRestaurantSignup(){
 
 /* ══════════ ADMIN (select any restaurant, post on its behalf; also creates unclaimed listings) ══════════ */
 async function loadAdminPicker(){
+  try{ renderAdminPushCard(); }catch(e){}
   const {data,error} = await sb.from('restaurants').select('*').order('name');
   if(error){ console.error(error); adminRestaurants=[]; } else { adminRestaurants=data||[]; }
   const rSel=document.getElementById('admNewRegion');
@@ -4894,7 +4896,33 @@ async function pushFlag(field,on){
   else if(st.row){ await sb.from('push_subscriptions').update({[field]:on}).eq('endpoint',st.sub.endpoint); }
   renderPushCards();
 }
+async function adminPushOff(){
+  const st=await pushStatus();
+  if(st.sub){ try{ await sb.from('push_subscriptions').delete().eq('endpoint',st.sub.endpoint); }catch(e){} try{ await st.sub.unsubscribe(); }catch(e){} }
+  renderPushCards();
+}
+async function adminPushOn(){
+  const r=await pushEnable({});
+  if(!r.ok){ const el=document.getElementById('adminPushMsg'); if(el) el.textContent=r.why==='install'?'Open Dock Talk from your Home Screen icon first, then turn this on.':r.why==='denied'?'Notifications are blocked. Allow them for Dock Talk in your phone settings.':'Could not turn on alerts. Try again.'; return; }
+  renderPushCards();
+}
+async function renderAdminPushCard(){
+  const el=document.getElementById('adminPushCard'); if(!el) return;
+  if(!isAdmin||adminMode){ el.style.display='none'; return; }
+  el.style.display='';
+  const st=await pushStatus();
+  const sw=(on,fn)=>`<button type="button" class="cf-sw${on?' on':''}" onclick="${fn}" aria-pressed="${on?'true':'false'}" aria-label="Toggle"></button>`;
+  let body;
+  if(st.needsInstall) body='<div class="hint">Open Dock Talk from your Home Screen icon (not Safari) to turn on signup alerts.</div>';
+  else if(!st.supported) body='<div class="hint">This browser can\'t get notifications. Use the Home Screen app on your phone.</div>';
+  else if(st.perm==='denied') body='<div class="hint">Notifications are blocked for Dock Talk. Allow them in your phone settings.</div>';
+  else { const on=!!(st.sub&&st.row); const q=!st.row||st.row.quiet!==false;
+    body=`<div class="cf-tgl"><div>New restaurant signups<small>Get a notification on this device when a restaurant is waiting for approval, plus a daily nudge until you approve it.</small></div>${sw(on,on?'adminPushOff()':'adminPushOn()')}</div>`+
+      (on?`<div class="cf-tgl"><div>Quiet hours<small>Hold alerts between 10 PM and 9 AM.</small></div>${sw(q,`pushFlag('quiet',${!q})`)}</div>`:''); }
+  el.innerHTML='<div class="th-h">Signup alerts</div>'+body+'<div class="status-msg" id="adminPushMsg"></div>';
+}
 async function renderPushCards(){
+  try{ renderAdminPushCard(); }catch(e){}
   const dEl=document.getElementById('favPushCard'), oEl=document.getElementById('dashPushCard');
   const diner=!!currentDiner&&!cfAsAdmin(), owner=!!currentRestaurant&&!cfAsAdmin();
   if(dEl) dEl.style.display=diner?'':'none'; if(oEl) oEl.style.display=owner?'':'none';
