@@ -1,11 +1,11 @@
 {
-  "name": "Dock Talk",
-  "short_name": "Dock Talk",
+  "name": "dock talk",
+  "short_name": "dock talk",
   "description": "Know what's good tonight before you head out. Browse specials from restaurants in your area.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F3EEE3",
-  "theme_color": "#F3EEE3",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "orientation": "portrait-primary",
   "scope": "/",
   "icons": [

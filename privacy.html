@@ -7,17 +7,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#F7F2E7;color:#1F2E2B;font-family:'Libre Franklin',sans-serif;}
-  .wrap{max-width:680px;margin:0 auto;padding:60px 28px 80px 28px;}
-  h1{font-family:'Newsreader',serif;font-weight:700;font-size:32px;margin-bottom:6px;}
-  .updated{font-size:12px;color:rgba(31,46,43,0.55);margin-bottom:36px;}
-  h2{font-family:'Newsreader',serif;font-weight:600;font-size:18px;margin-top:34px;}
-  p, li{font-size:14.5px;line-height:1.65;color:rgba(31,46,43,0.85);}
-  a{color:#BF4425;}
-  .back{display:inline-block;margin-bottom:24px;font-size:13px;text-decoration:none;color:#3E6259;font-weight:600;}
+  :root{--ink:#141414;--bg:#FFFFFF;--line:#141414;--muted:#5E5E5E;--red:#C8372D;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Libre Franklin',sans-serif;-webkit-font-smoothing:antialiased;}
+  .nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 22px;padding-top:max(14px,env(safe-area-inset-top));z-index:5}
+  .wm{font-family:'Newsreader',serif;font-weight:600;font-size:21px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+  .wm em{font-style:normal;color:var(--red)}
+  .nav a.home{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:100px;padding:6px 14px}
+  .wrap{max-width:680px;margin:0 auto;padding:44px 28px 80px 28px;}
+  h1{font-family:'Newsreader',serif;font-weight:600;font-size:34px;letter-spacing:-.6px;line-height:1.1;margin-bottom:6px;}
+  .updated{font-size:12px;color:var(--muted);margin-bottom:36px;}
+  h2{font-family:'Newsreader',serif;font-weight:600;font-size:19px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);}
+  p, li{font-size:14.5px;line-height:1.65;color:#2B2B2B;}
+  a{color:var(--red);}
+  .back{display:none;}
 </style>
 </head>
 <body>
+<nav class="nav"><a class="wm" href="/">dock <em>talk</em>.</a><a class="home" href="/">What&#39;s on tonight →</a></nav>
 <div class="wrap">
   <a class="back" href="index.html">← Back to Dock Talk</a>
   <h1>Privacy Policy</h1>
