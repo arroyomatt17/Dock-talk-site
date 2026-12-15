@@ -4,8 +4,8 @@
   "description": "Know what's good tonight before you head out. Browse specials from restaurants in your area.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#E9EBEE",
+  "theme_color": "#E9EBEE",
   "orientation": "portrait-primary",
   "scope": "/",
   "icons": [

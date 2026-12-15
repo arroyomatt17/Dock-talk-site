@@ -9,7 +9,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://docktalk.chat/#site","url":"https://docktalk.chat/","name":"Dock Talk","description":"Find today's restaurant specials, happy hours and recurring deals on the South Fork: Sag Harbor, Southampton, East Hampton, Hampton Bays and more.","inLanguage":"en"},{"@type":"Organization","@id":"https://docktalk.chat/#org","name":"Dock Talk","url":"https://docktalk.chat/","logo":"https://docktalk.chat/images/icon-512.png","areaServed":"South Fork, Long Island, New York"}]}</script>
   <meta name="apple-mobile-web-app-title" content="dock talk">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" id="metaTheme" content="#FFFFFF">
+  <meta name="theme-color" id="metaTheme" content="#E9EBEE">
   <meta property="og:site_name" content="dock talk">
   <meta property="og:type" content="website">
   <meta property="og:title" content="dock talk">
@@ -946,6 +946,43 @@ html[data-theme] .mdeal-arrow{border-radius:50% !important}
 .os-banner{border:1.5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:6px 0 14px;text-align:center;}
 .os-banner .os-badge{display:inline-block;border:2.5px solid #C8372D;color:#C8372D;border-radius:8px;padding:4px 12px;font-weight:800;letter-spacing:1.5px;font-size:13px;transform:rotate(-3deg);margin-bottom:8px;}
 html[data-theme] .fc-ph .fc-headline{color:var(--accent) !important}
+html[data-theme] .wordmark,html[data-theme] .r-wordmark{text-transform:none!important;letter-spacing:-.3px!important}html[data-theme] .wordmark{font-size:24px}html[data-theme] .r-wordmark{font-size:34px}html[data-theme] .r-wordmark em,html[data-theme] .wordmark em{font-style:normal!important;color:var(--accent)!important}
+html[data-theme] .fc-ph .fc-headline{color:var(--accent) !important}
+/* ── Tech-forward pass: soft corners, frosted surfaces, floating dock ── */
+html[data-theme]{--radius:20px}
+html[data-theme] .card,html[data-theme] .feed-card,html[data-theme] .r-card,html[data-theme] .x-ph{border-radius:20px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(0,0,0,.06)}
+html[data-theme] .feed-card.fc-ph{overflow:hidden;border:none!important}
+html[data-theme] .btn,html[data-theme] .nav-login,html[data-theme] .refresh-btn,html[data-theme] .filter-btn,html[data-theme] .intro-acct button,html[data-theme] .nav-back{border-radius:999px!important}
+html[data-theme] .btn{min-height:50px}
+html[data-theme] .lang-select{border-radius:999px!important;border-color:#E4E4E4!important;padding-left:12px;background:#F5F5F5}
+html[data-theme="light"] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-theme="light"] select:not(.lang-select),html[data-theme="light"] textarea{border-radius:14px!important;background:#F5F5F5!important;border:1.5px solid transparent!important}
+html[data-theme] input:focus,html[data-theme] select:focus,html[data-theme] textarea:focus{border-color:var(--accent)!important;background:#fff!important;outline:none;box-shadow:0 0 0 4px rgba(200,55,45,.12)}
+html[data-theme] .fc-tag{border-radius:999px!important;background:rgba(255,255,255,.82)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-theme] .fav-btn,html[data-theme] .mdeal-arrow{border-radius:50%!important;background:rgba(255,255,255,.18)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35)!important}
+html[data-theme] .nav{backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)!important}
+html[data-theme] .f-seg{background:#F1F1F1!important;border:none!important;padding:4px!important;gap:2px}
+html[data-theme] .f-seg button,html[data-theme] .f-seg button:first-child,html[data-theme] .f-seg button:last-child{border:none!important;border-radius:999px!important;background:transparent}
+html[data-theme] .f-seg button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme] .tabbar{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;border-radius:24px!important;border:1px solid rgba(0,0,0,.06)!important;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px!important}
+html[data-theme] .tabbar-btn{border-radius:18px!important;padding:10px 2px!important}
+html[data-theme] .tabbar-btn.active{background:#141414;color:#fff!important}
+html[data-theme] .tabbar-btn.active:after{display:none!important}
+html[data-theme] .btn-enter{border-radius:999px!important;min-height:54px}
+html[data-theme] .th-seg{background:#F1F1F1!important;border:none!important;border-radius:999px!important;padding:4px!important;overflow:hidden}
+html[data-theme] .th-seg button{border:none!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important}
+html[data-theme] .th-seg button.on,html[data-theme] .th-seg button.active,html[data-theme] .th-seg button[aria-pressed="true"]{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme="light"] .card,html[data-theme="light"] .feed-card,html[data-theme="light"] .r-card{border-color:#E1E4E8!important}
+html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-theme="dark"] select:not(.lang-select),html[data-theme="dark"] textarea{border-radius:14px!important}
+html[data-theme="dark"] .tabbar-btn.active{background:#F2F2F0!important;color:#111!important}
+html[data-theme="dark"] .nav,html[data-theme="dark"] .tabbar{background:rgba(18,20,22,.82)!important}
+
+/* Dim background (Dec 2026) */
+html[data-theme="light"]{--sand-light:#E9EBEE;--sand:#F4F5F7;--onink:#E9EBEE}
+html[data-theme="light"] body{background:#E9EBEE!important}
+html[data-theme="light"] .card,html[data-theme="light"] .r-card{background:#F4F5F7!important}
+html[data-theme="light"] .nav,html[data-theme="light"] .tabbar{background:rgba(233,235,238,.82)!important}
+html[data-theme="light"] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-theme="light"] select:not(.lang-select),html[data-theme="light"] textarea,html[data-theme="light"] .lang-select,html[data-theme="light"] .f-seg,html[data-theme="light"] .th-seg{background:#DFE2E6!important}
+html[data-theme="light"] .f-seg button.on,html[data-theme="light"] .th-seg button.on{background:#F4F5F7!important}
 .intro-acct{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
 .intro-acct button{min-height:46px;border-radius:100px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;}
 html[data-theme] .about-link{padding-top:18px}html[data-theme] .about-link a{color:var(--ink)!important;font-family:'Newsreader',serif!important;font-size:20px;font-weight:600;text-decoration:underline!important;text-decoration-color:var(--accent)!important;text-decoration-thickness:3px!important;text-underline-offset:6px!important}
@@ -2166,7 +2203,7 @@ function setTheme(m){
   if(m!=='dark') m='light';
   try{ localStorage.setItem('dt_theme',m); }catch(e){}
   document.documentElement.setAttribute('data-theme',m);
-  const mt=document.getElementById('metaTheme'); if(mt) mt.setAttribute('content', m==='dark'?'#0A0A0A':'#FFFFFF');
+  const mt=document.getElementById('metaTheme'); if(mt) mt.setAttribute('content', m==='dark'?'#0A0A0A':'#E9EBEE');
   const L=document.getElementById('thLight'), D=document.getElementById('thDark');
   if(L) L.classList.toggle('on', m==='light'); if(D) D.classList.toggle('on', m==='dark');
 }
