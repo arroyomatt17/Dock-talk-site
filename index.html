@@ -1067,6 +1067,23 @@ html[data-theme] .about-link{padding-top:18px}html[data-theme] .about-link a{col
 .intro-legal{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:18px;font-size:11.5px;color:var(--muted);opacity:.8;}
 .intro-legal a{color:var(--muted);text-decoration:none;padding:8px 4px;}
 html[data-theme] .f-seg button{white-space:nowrap;font-size:14px;padding-left:4px;padding-right:4px}
+/* ═══ Dark mode contrast fix (Dec 15) ═══ */
+html[data-theme="dark"] .lang-select{background:#24282D!important;color:#EFEADF!important;border-color:#3A3F46!important}
+html[data-theme="dark"] .lang-select option{background:#1e1c18;color:#EFEADF}
+html[data-theme="dark"] .f-seg,html[data-theme="dark"] .th-seg{background:#24282D!important}
+html[data-theme="dark"] .f-seg button,html[data-theme="dark"] .th-seg button{color:#B8BDC5!important}
+html[data-theme="dark"] .f-seg button.on,html[data-theme="dark"] .th-seg button.on,html[data-theme="dark"] .th-seg button.active,html[data-theme="dark"] .th-seg button[aria-pressed="true"]{background:#F2F2F0!important;color:#111!important;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+html[data-theme="dark"] .filter-btn{color:#EFEADF!important;border-color:#5A5F66!important;background:transparent!important}
+html[data-theme="dark"] .filter-btn.active{background:#F2F2F0!important;color:#111!important;border-color:#F2F2F0!important}
+html[data-theme="dark"] .fbar-x select{background:#24282D;color:#EFEADF;border-color:#3A3F46}
+html[data-theme="dark"] .dash-tab-btn.active,html[data-theme="dark"] .dash-tab-btn.post-tab.active{background:#F2F2F0!important;color:#111!important}
+html[data-theme="dark"] .dash-tab-btn{color:#B8BDC5!important}
+html[data-theme="dark"] .day-pill{background:#24282D!important;color:#B8BDC5!important}
+html[data-theme="dark"] .day-pill.on,html[data-theme="dark"] .day-pill.active,html[data-theme="dark"] .day-pill[aria-pressed="true"]{background:#F2F2F0!important;color:#111!important}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{background:#24282D!important;color:#EFEADF!important}
+html[data-theme="dark"] .fc-tag{background:rgba(20,20,20,.72)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+html[data-theme="dark"] .dash-menu button:hover{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .photo-btn{border-color:#5A5F66!important}
 </style>
 <style>.wordmark,html[data-theme] .wordmark,.r-wordmark,html[data-theme] body .r-wordmark{text-transform:none !important}</style>
 </head>
