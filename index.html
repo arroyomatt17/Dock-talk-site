@@ -2945,6 +2945,12 @@ function refreshNavLogin(){
   }
 }
 
+function setRdHero(info,fallback){
+  const hero=document.getElementById('rdHero'); if(!hero) return;
+  const img=((info.photos||[])[0])||fallback||'';
+  if(img){ hero.style.backgroundImage='linear-gradient(to top,rgba(0,0,0,.05),rgba(0,0,0,0)),url("'+String(img).replace(/"/g,'%22')+'")'; hero.classList.add('has-photo'); }
+  else { const m=/linear-gradient\([^"]*\)/.exec(phBgStyle({restaurant:info.name})); hero.style.backgroundImage=m?m[0]:''; hero.classList.remove('has-photo'); }
+}
 /* ══════════ DETAIL ══════════ */
 async function openDetail(rid){
   if(!sbReady()) return;
@@ -2955,7 +2961,7 @@ async function openDetail(rid){
   document.getElementById('rdTown').textContent=info.town||'';
   document.getElementById('rdName').textContent=info.name||'';
   updateFavBtn();
-  try{ const hero=document.getElementById('rdHero'); hero.setAttribute('style',phBgStyle({rphotos:info.photos||[],restaurant:info.name})); document.getElementById('rdMeta').innerHTML=''; }catch(e){}
+  setRdHero(info,null); try{ document.getElementById('rdMeta').innerHTML=''; }catch(e){}
   let badges='';
   const recurring=info.recurring||null;
   if(recurring) badges+=`<span class="recurring-badge">${esc(recurring[lang]||recurring.en)}</span>`;
@@ -2976,6 +2982,7 @@ async function openDetail(rid){
   const rdSpecials=info.off_season?[]:rdSpecials0;
   const notExpiredSpecials=(rdSpecials||[]).filter(s=>!isExpired(s.until_time,s.created_at));
   const activeDeal=notExpiredSpecials.find(s=>!upcomingSpecialInfo(s));
+  if(!(info.photos||[]).length) setRdHero(info,(activeDeal&&activeDeal.photo_url)||((rdRows||[]).find(r=>r.photo_url)||{}).photo_url||null);
   try{
     let meta='';
     const hj=info.hours_json;
