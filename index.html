@@ -2116,13 +2116,40 @@ let editingSpecialId=null, specialsCache=[];
 let pendingLoginEmail=null, gateIntent='diner';
 let currentDiner=null, favoritesSet=new Set();
 
+/* ══════════ ROTATING HERO OPENER (en) ══════════ */
+// One line per app open, never the same line twice in a row.
+const HERO_OPENERS=[
+  "Word on the dock <em>is…</em>",
+  "The specials your waiter <em>forgets to mention.</em>",
+  "Overheard at the <em>dock today…</em>",
+  "Heard it from the chef. <em>Passing it on.</em>",
+  "Today's gossip <em>is edible.</em>"
+];
+let HERO_PICK=(()=>{
+  let last=-1; try{ const v=localStorage.getItem('dtHeroLast'); if(v!==null) last=+v; }catch(e){}
+  let i=Math.floor(Math.random()*HERO_OPENERS.length);
+  if(HERO_OPENERS.length>1 && i===last) i=(i+1)%HERO_OPENERS.length;
+  try{ localStorage.setItem('dtHeroLast',String(i)); }catch(e){}
+  return i;
+})();
+// iOS keeps Home Screen apps alive in the background, so also roll a new
+// line when the app comes back after being away for 5+ minutes.
+let heroHiddenAt=0;
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){ heroHiddenAt=Date.now(); return; }
+  if(!heroHiddenAt || Date.now()-heroHiddenAt<300000 || lang!=='en') return;
+  let i=Math.floor(Math.random()*HERO_OPENERS.length);
+  if(i===HERO_PICK) i=(i+1)%HERO_OPENERS.length;
+  HERO_PICK=i; try{ localStorage.setItem('dtHeroLast',String(i)); }catch(e){}
+  document.querySelectorAll('[data-i18n="heroTitle"]').forEach(function(el){ el.innerHTML=HERO_OPENERS[i]; });
+});
 /* ══════════ i18n APPLY ══════════ */
 function setLang(l){
   lang=l;
   document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k=el.getAttribute('data-i18n');
-    const v=t(k);
+    const v=(k==='heroTitle'&&l==='en')?HERO_OPENERS[HERO_PICK]:t(k);
     if(k==='heroTitle'||el.hasAttribute('data-i18n-html')) el.innerHTML=v; else el.textContent=v;
   });
   document.querySelectorAll('#rdDays .day-pill').forEach(b=>{ b.textContent=hDayName(+b.dataset.day); });
